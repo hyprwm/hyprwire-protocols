@@ -372,6 +372,18 @@
       </description>
     </s2c>
 
+    <s2c name="protocol_withdrawn">
+      <description summary="A protocol registration was withdrawn">
+        The tavern withdrew this object's shared registration of the named protocol,
+        because a provider that may register exclusively did so. See expose_protocol.
+
+        The protocol is no longer advertised, and no further connections are admitted
+        on it. Existing sockets are unaffected. Exposing it again fails with
+        already_exposed while the exclusive registration exists.
+      </description>
+      <arg name="protocol_name" type="varchar" summary="protocol whose registration was withdrawn"/>
+    </s2c>
+
     <c2s name="expose_protocol">
       <description summary="Expose a supported protocol">
         Explicitly exposes a supported protocol alongside the revision version
@@ -406,6 +418,12 @@
         claim protocol names ahead of their real providers. Other providers receive
         unauthorized_provider. The tavern may also refuse any other registration by
         policy with unauthorized_provider.
+
+        For the same reason, an exclusive registration takes precedence over shared
+        registrations of the protocol by providers that may not register exclusively.
+        Those are withdrawn atomically with the exclusive registration, and their
+        objects receive protocol_withdrawn. Shared registrations by providers that may
+        register exclusively still conflict.
 
         Reserved barmaid protocols may only be registered by their authenticated,
         tavern-started providers; otherwise unauthorized_provider is returned.
