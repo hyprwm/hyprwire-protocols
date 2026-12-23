@@ -71,6 +71,10 @@
     an existing entry or removing one does not consume an additional slot.
     Permission grant limits are defined by hp_hyprtavern_permission_context_v1.
 
+    Per-connection limits apply to each client connection separately. The tavern
+    may refuse or close client connections by policy, e.g. to bound the number of
+    connections of one application identity.
+
     Authorization of routed connections is admission-only. The tavern checks
     permissions before issuing the socket pair and fixes its protocol scope at
     that point. Later grant changes, context destruction, or disconnection from
@@ -329,7 +333,7 @@
         connection_principal_token is always a short-lived, single-use token bound to this
         recipient. It can only be redeemed by this object provider with
         redeem_connection_principal_token to inspect the principal associated with this
-        connection.
+        connection. It expires 30 seconds after it is issued with this event.
 
         The token retains an immutable admission-time snapshot of the principal's
         identity, authority, permission policy, display identity, and explicit grants
