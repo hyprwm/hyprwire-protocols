@@ -245,8 +245,9 @@
         Create an object handle. Given an object ID, this object will return information about
         the bus object.
 
-        IDs identify one registration and must not be reused during the lifetime
-        of a tavern instance. A handle never retargets to a replacement provider.
+        IDs are nonzero and identify one registration. They must not be reused before
+        the 32-bit ID space wraps around, and never while another object holds them.
+        A handle never retargets to a replacement provider.
       </description>
       <arg name="id" type="uint" summary="Bus object ID"/>
       <returns iface="hp_hyprtavern_bus_object_handle_v1"/>
