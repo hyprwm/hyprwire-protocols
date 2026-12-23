@@ -56,6 +56,12 @@
     invalid_argument protocol error. The tavern must never emit oversized or silently
     truncated arrays, including query results, metadata, and explicit grant snapshots.
 
+    Some arrays are bounded further. A permission requirement array, i.e. the
+    required_permissions of get_bus_object, require_permissions, and expose_protocol,
+    may contain at most 32 names, each at most once. Each filter array of
+    get_query_object may contain at most 64 elements. Violations are invalid_argument
+    protocol errors.
+
     To keep snapshots representable, the bus may have at most 65535 live bus
     objects in total, across all clients. A bus object that would exceed this
     limit receives failed instead of being registered. Each client connection
