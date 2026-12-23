@@ -51,7 +51,7 @@
   <enum name="protocol_errors">
     <value idx="0" name="invalid_argument" description="a malformed argument, e.g. an out-of-range enum value or a mismatched identity"/>
     <value idx="1" name="invalid_state" description="a request out of the transaction's order"/>
-    <value idx="2" name="invalid_permission" description="a permission that cannot be prompted for"/>
+    <value idx="2" name="invalid_permission" description="a malformed permission, or one that must never be prompted for"/>
   </enum>
 
   <enum name="ask_type">
@@ -152,11 +152,14 @@
     <c2s name="ask_permission">
       <description summary="Ask for a permission">
         Ask the user for a permission. This may be done only once, after setting the
-        attested identity. The permission must be promptable under the Hyprtavern
-        permission catalog; core.unobtainium.unsandboxed and
-        core.unobtainium.tavernkeep must never be prompted for. A permission that
-        cannot be prompted for is an invalid_permission protocol error, and other
-        invalid input is an invalid_argument one.
+        attested identity. Malformed permission names, core.unobtainium.unsandboxed and
+        core.unobtainium.tavernkeep must never be prompted for, and are an
+        invalid_permission protocol error. Other invalid input is an invalid_argument one.
+
+        A well-formed name that the provider does not know how to prompt for, e.g. a core
+        permission from a newer Hyprtavern permission catalog than its own, is not an
+        error: the transaction is frozen as usual and answered with unavailable. This
+        lets the tavern's catalog grow ahead of its provider's.
 
         The displayed identity, permission, and offered lifetime must match this
         frozen transaction. A session request must not offer persistent approval;
